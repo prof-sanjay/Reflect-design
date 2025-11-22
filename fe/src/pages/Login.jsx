@@ -43,7 +43,7 @@ const Login = () => {
       if (user.role === "admin") {
         navigate("/admin");
       } else if (user.role === "therapist") {
-        navigate("/therapist/profile");
+        navigate("/therapist/dashboard");
       } else {
         navigate("/dashboard");   
       }
