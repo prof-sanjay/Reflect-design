@@ -30,10 +30,10 @@ React.useEffect(() => {
       <div className="nav-container">
 
         {/* Logo */}
-        <Link to="/dashboard" className="nav-logo">
+        {/* <Link to="/" className="nav-logo">
           Reflect
-        </Link>
-
+        </Link> */}
+        <h1 className="nav-logo">Reflect</h1>
         {/* If logged in → show menu */}
         {currentUser && (
           <ul className="nav-menu">
@@ -54,8 +54,6 @@ React.useEffect(() => {
             {userRole === "therapist" && (
               <>
                 <li className="nav-item"><Link to="/therapist/dashboard" className="nav-link">Dashboard</Link></li>
-                <li className="nav-item"><Link to="/therapist/patients" className="nav-link">Patients</Link></li>
-                <li className="nav-item"><Link to="/therapist/alerts" className="nav-link">Alerts</Link></li>
                 <li className="nav-item"><Link to="/therapist/appointments" className="nav-link">Appointments</Link></li>
                 <li className="nav-item"><Link to="/therapist/profile" className="nav-link">Profile</Link></li>
               </>

@@ -16,12 +16,14 @@ import AdminDashboard from './pages/AdminDashboard';
 import AdminUsers from './pages/AdminUsers';
 import AdminTherapistManagement from './pages/AdminTherapistManagement';
 import TherapistBooking from './pages/TherapistBooking';
+import Patients from './pages/Patients';
 
 import ImprovedGoals from './components/ImprovedGoals';
 import Feedback from './components/Feedback';
 import Settings from './components/Settings';
 
 import './styles/App.css';
+import TherapistDashboard from './pages/TherapistDashboard';
 
 function App() {
   const [showFeedback, setShowFeedback] = useState(false);
@@ -74,6 +76,8 @@ function App() {
             {/* USER & THERAPIST PROFILES */}
             <Route path="/profile" element={<UserProfile />} />
             <Route path="/therapist/profile" element={<TherapistProfile />} />
+            <Route path="/therapist/appointments" element={<Patients/>}/>
+            <Route path="/therapist/dashboard" element={<TherapistDashboard/>}/>
 
             {/* ADMIN */}
             <Route path="/admin" element={<AdminDashboard />} />
