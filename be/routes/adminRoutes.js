@@ -1,5 +1,5 @@
-// be/routes/adminRoutes.js
 import express from "express";
+
 import {
   getAllUsers,
   updateUser,
@@ -13,31 +13,35 @@ import {
   resolveAlert,
   monitorRiskLevels,
 } from "../controllers/adminController.js";
+
+import { deleteUserController } from "../controllers/userController.js";
+
+// ✅ import correct middlewares
 import { protect, authorize } from "../middleware/authMiddleware.js";
-import { deleteUserById } from "../controllers/userController.js";
+import { adminOnly } from "../middleware/adminMiddleware.js";
 
 const router = express.Router();
 
-// User management
+// -------------------- USER MANAGEMENT --------------------
 router.get("/users", protect, authorize("admin"), getAllUsers);
 router.put("/users/:userId", protect, authorize("admin"), updateUser);
 router.post("/assign-therapist", protect, authorize("admin"), assignTherapist);
 
-// Prompt management
+// -------------------- PROMPT MANAGEMENT --------------------
 router.post("/prompts", protect, authorize("admin"), createPrompt);
 router.get("/prompts", protect, authorize("admin"), getAllPrompts);
 router.put("/prompts/:promptId", protect, authorize("admin"), updatePrompt);
 router.delete("/prompts/:promptId", protect, authorize("admin"), deletePrompt);
 
-// Notifications
+// -------------------- NOTIFICATIONS --------------------
 router.post("/broadcast", protect, authorize("admin"), sendBroadcastNotification);
 
-// Alerts
+// -------------------- ALERTS --------------------
 router.get("/alerts", protect, authorize("admin"), getAlerts);
 router.put("/alerts/:alertId/resolve", protect, authorize("admin"), resolveAlert);
 router.post("/monitor-risk", protect, authorize("admin"), monitorRiskLevels);
 
-router.delete("/admin/users/:id", authMiddleware, adminOnly, deleteUserController);
-router.delete("/users/:id", deleteUserById);
+// -------------------- DELETE USER (ADMIN ONLY) --------------------
+router.delete("/admin/users/:id", protect, authorize("admin"), deleteUserController);
 
 export default router;

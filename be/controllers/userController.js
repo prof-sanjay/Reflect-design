@@ -107,3 +107,19 @@ export const getProfile = async (req, res) => {
     res.status(500).json({ message: "Failed to fetch profile.", error: error.message });
   }
 };
+
+export const deleteUserController = async (req, res) => {
+  try {
+    const userId = req.params.id;
+    const deletedUser = await User.findByIdAndDelete(userId);
+
+    if (!deletedUser) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    return res.json({ message: "User deleted successfully" });
+  } catch (error) {
+    console.error("Delete user error:", error);
+    res.status(500).json({ message: "Server error" });
+  }
+};

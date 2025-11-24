@@ -59,6 +59,12 @@ app.use(
   })
 );
 
+app.use(cors({
+  
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true
+}));
+
 // Debug logger
 app.use((req, res, next) => {
   console.log(`${req.method} ${req.url}`);
